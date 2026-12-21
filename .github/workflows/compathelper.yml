@@ -1,0 +1,22 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+# Reusable CompatHelper workflow for WaterWaveLab Julia libraries.
+
+name: Reusable CompatHelper
+
+on:
+  workflow_call:
+    secrets:
+      DOCUMENTER_KEY:
+        required: false
+
+jobs:
+  compathelper:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: JuliaRegistries/CompatHelper.jl@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPATHELPER_PRIV: ${{ secrets.DOCUMENTER_KEY }}

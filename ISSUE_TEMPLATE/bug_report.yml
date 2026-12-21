@@ -1,0 +1,34 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+name: Bug or numerical discrepancy
+description: Report a software bug, conservation drift, precision loss, or GPU mismatch
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mathematical or software summary
+      description: Describe the expected behaviour and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal reproducible example
+      description: Paste a small, self-contained Julia snippet that reproduces the issue.
+      render: julia
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Julia version, package version, scalar precision type (Float32 / Float64 / Double64 / BigFloat), and hardware (CPU / GPU).
+      placeholder: "Julia 1.13, Float64, Linux x86_64 CPU"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional diagnostics or references
+      description: Error traces, invariant drift measurements, or analytical references if relevant.

@@ -1,0 +1,6 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+# Shared GitHub voluntary funding configuration for all WaterWaveLab repositories.
+# GitHub permits up to four custom URLs alongside github, liberapay, and ko_fi.
+
+custom:
+  - "https://waterwavelab.org/"

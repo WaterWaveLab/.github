@@ -1,0 +1,25 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+name: Verification benchmark proposal
+description: Propose an analytical solution, conservation test, or published benchmark case
+title: "[Benchmark]: "
+labels: ["verification"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Physical problem and equations
+      description: State the domain geometry, governing equations, initial/boundary conditions, and target quantities.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference source and expected values
+      description: Cite the paper, analytical formula, or open benchmark table used to verify the result.
+    validations:
+      required: true
+  - type: textarea
+    id: precision
+    attributes:
+      label: Precision and hardware notes
+      description: Indicate whether extended precision (Double64 / BigFloat) or GPU execution is relevant.

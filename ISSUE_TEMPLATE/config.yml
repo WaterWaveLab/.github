@@ -1,0 +1,12 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+blank_issues_enabled: true
+contact_links:
+  - name: WaterWaveLab Portal
+    url: https://waterwavelab.org/
+    about: Overview, guiding principles, and unified documentation portal
+  - name: Voluntary Support & Grants
+    url: mailto:support@waterwavelab.org
+    about: Voluntary community support, grants, and documentation inquiries
+  - name: Commercial Licensing (EE Inc)
+    url: mailto:licensing@waterwavelab.org
+    about: Proprietary commercial licensing inquiries handled via Eudaemonic Enterprises Inc.

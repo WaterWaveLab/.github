@@ -1,0 +1,67 @@
+# Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org)
+# Reusable Julia CI workflow for all WaterWaveLab libraries.
+
+name: Reusable Julia CI
+
+on:
+  workflow_call:
+    inputs:
+      julia-versions:
+        description: JSON array of Julia versions to test
+        required: false
+        type: string
+        default: '["lts", "1"]'
+      os-list:
+        description: JSON array of runner operating systems
+        required: false
+        type: string
+        default: '["ubuntu-latest"]'
+      allow-nightly:
+        description: Also run an informational job on Julia nightly
+        required: false
+        type: boolean
+        default: false
+      run-coverage:
+        description: Collect line coverage on Ubuntu with Julia 1
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  test:
+    name: Julia ${{ matrix.version }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(inputs.julia-versions) }}
+        os: ${{ fromJSON(inputs.os-list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.version }}
+          arch: x64
+      - uses: julia-actions/cache@v2
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
+        with:
+          coverage: ${{ inputs.run-coverage && matrix.os == 'ubuntu-latest' && matrix.version == '1' }}
+
+  nightly:
+    if: ${{ inputs.allow-nightly }}
+    name: Julia nightly (ubuntu-latest)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: nightly
+          arch: x64
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
+        with:
+          coverage: false
