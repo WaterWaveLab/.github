@@ -1,19 +1,34 @@
 <!-- Dr. Denys Dutykh (WaterWaveLab, https://waterwavelab.org) -->
 
+<a href="https://waterwavelab.org/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./sea-dark.svg">
+    <img alt="Verified nonlinear water-wave computation in Julia: a section through Gerstner's wave, with the circles of its particles" src="./sea-light.svg" width="100%">
+  </picture>
+</a>
+
 # WaterWaveLab
 
-WaterWaveLab is an independent academic research initiative authored by [Dr. Denys Dutykh](https://www.denys-dutykh.com/), devoted to verified, hardware-portable, arbitrary-precision Julia libraries for nonlinear water-wave theory, numerical wave tanks, coastal and tsunami hydrodynamics, and statistical oceanography. Every component grows out of active mathematical research and aims to unite rigorous formulations, clean modular interfaces, and reproducible numerical evidence under one coherent roof.
+WaterWaveLab is an independent scientific software initiative authored by [Dr. Denys Dutykh](https://www.denys-dutykh.com/), devoted to verified, hardware-portable, arbitrary-precision Julia libraries for nonlinear water-wave theory, numerical wave tanks, coastal and tsunami hydrodynamics, and statistical oceanography. Every component grows out of active mathematical research and aims to unite rigorous formulations, clean modular interfaces, and reproducible numerical evidence under one coherent roof. The first releases are in preparation.
+
+The sea above is Gerstner's wave of 1802, an exact rotational solution of the Euler equations, shown in real time for a wavelength of 100 m, a height of 14 m, and a period of 8 s. Every particle of water turns on a circle, half as large with each ninth of a wavelength in depth, and each band of colour is bounded by lines of equal particle speed.
+
+## Governing equations
+
+For irrotational flow, the common grammar of the libraries starts from the Euler equations with a free surface in the Hamiltonian form of Zakharov, Craig, and Sulem, with the `z` axis pointing upward, the still water level at `z = 0`, and a flat bed at `z = −d`:
 
 ```text
-Zakharov–Craig–Sulem Hamiltonian formulation (z = 0 still-water datum, bed z = −h):
+∂_t η =  δH / δψ =  G(η) ψ
+∂_t ψ = −δH / δη = −g η − ½ |∇ψ|² + ½ (G(η) ψ + ∇η · ∇ψ)² / (1 + |∇η|²)
 
-  ∂_t η =  δH / δψ =  G(η) ψ
-  ∂_t ψ = −δH / δη = −g η − ½ |∇ψ|² + ½ (G(η) ψ + ∇η · ∇ψ)² / (1 + |∇η|²)
+H[η, ψ] = ½ ∫ (ψ G(η) ψ + g η²) dx ⩾ 0
 ```
 
-## Guiding principles
+Here `η` is the elevation of the free surface, `ψ` the velocity potential on it, `G(η)` the Dirichlet–Neumann operator, which turns `ψ` into the vertical velocity of the surface, and `g` the acceleration of gravity.
 
-Every library released under WaterWaveLab is designed around four commitments. First, the mathematics comes before implementation: governing equations, boundary conditions, conservation laws, and exact analytical limits are stated explicitly and verified systematically. Second, numerical kernels are written generically over floating-point precision (`Float32`, `Float64`, `Double64`, and `BigFloat`) and hardware target (multi-threaded CPUs and vendor-agnostic GPUs) without locking users into one precision or vendor stack. Third, shared domain traits, time integrators, and verification suites keep independent solvers mutually consistent and composable. Fourth, clear documentation, compact terminal output, and structured reference files make every repository straightforward to inspect for both human researchers and automated research tools.
+## Design principles
+
+Every library follows the four principles of the [website](https://waterwavelab.org/#pillars). A unified mathematical grammar of sign conventions, domains, and free-surface representations lets analytical reference solutions and evolution solvers work together across regimes. Kernels written once over a generic number type run natively on CPUs, on GPUs, and in extended precision (`Float32`, `Float64`, `Double64`, and `BigFloat`). Rigorous mathematical verification comes before every release, with automated checks of conservation, time reversal, exact solutions, deterministic arithmetic, and agreement between CPU and GPU. Monograph manuals, searchable online documentation, and clean interchange formats keep every result reproducible.
 
 ## Authorship, licensing, and support
 
@@ -21,4 +36,4 @@ Every WaterWaveLab library is authored independently by [Dr. Denys Dutykh](https
 
 ## Portal and contact
 
-The launch preview and future unified documentation portal live at [waterwavelab.org](https://waterwavelab.org/). General academic inquiries may be directed to `contact@waterwavelab.org`, voluntary support and grant inquiries to `support@waterwavelab.org`, and commercial licensing inquiries to `licensing@waterwavelab.org`.
+The launch preview is open at [waterwavelab.org](https://waterwavelab.org/), where the documentation of the libraries will appear as they are released. General academic inquiries may be directed to `contact@waterwavelab.org`, voluntary support and grant inquiries to `support@waterwavelab.org`, and commercial licensing inquiries to `licensing@waterwavelab.org`.

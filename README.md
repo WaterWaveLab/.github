@@ -7,6 +7,7 @@ This repository holds the shared GitHub organization profile, community health d
 | Path | Purpose |
 |---|---|
 | `profile/README.md` | Public overview displayed on the [WaterWaveLab](https://github.com/WaterWaveLab) GitHub organization page |
+| `profile/sea-light.svg`, `profile/sea-dark.svg` | Banner of that page for light and dark screens: Gerstner's wave in real time, as on the [website](https://waterwavelab.org/) |
 | `FUNDING.yml` | Shared voluntary community-support links for GitHub's Sponsor button |
 | `SUPPORT.md` | Free non-commercial academic mission, voluntary support, citation, and commercial licensing pointer |
 | `SECURITY.md` | Vulnerability and scientific-integrity reporting instructions |
