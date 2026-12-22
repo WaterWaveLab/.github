@@ -18,17 +18,17 @@ The sea above is Gerstner's wave of 1802, an exact rotational solution of the Eu
 For irrotational flow, the common grammar of the libraries starts from the Euler equations with a free surface in the Hamiltonian form of Zakharov, Craig, and Sulem, with the `z` axis pointing upward, the still water level at `z = 0`, and a flat bed at `z = −d`:
 
 ```text
-∂_t η =  δH / δψ =  G(η) ψ
-∂_t ψ = −δH / δη = −g η − ½ |∇ψ|² + ½ (G(η) ψ + ∇η · ∇ψ)² / (1 + |∇η|²)
+∂_t η =  δℋ / δψ =  G(η) ψ
+∂_t ψ = −δℋ / δη = −g η − ½ |∇ψ|² + ½ (G(η) ψ + ∇η · ∇ψ)² / (1 + |∇η|²)
 
-H[η, ψ] = ½ ∫ (ψ G(η) ψ + g η²) dx ⩾ 0
+ℋ[η, ψ] = ½ ∫ (ψ G(η) ψ + g η²) dx ⩾ 0
 ```
 
-Here `η` is the elevation of the free surface, `ψ` the velocity potential on it, `G(η)` the Dirichlet–Neumann operator, which turns `ψ` into the rate `∂_t η` at which the surface rises, and `g` the acceleration of gravity.
+Here `η` is the elevation of the free surface, `ψ` the velocity potential on it, `G(η)` the Dirichlet–Neumann operator, which turns `ψ` into the rate `∂_t η` at which the surface rises, `ℋ` the Hamiltonian, and `g` the acceleration of gravity. Over an uneven or moving bed the depth of the still water is `d(x, y, t)`, and the total depth of the water is `H(x, y, t) = d + η`.
 
 ## Design principles
 
-Every library follows the four principles of the [website](https://waterwavelab.org/#pillars). A unified mathematical grammar of sign conventions, domains, and free-surface representations lets analytical reference solutions and evolution solvers work together across regimes. Kernels written once over a generic number type run natively on CPUs, on GPUs, and in extended precision (`Float32`, `Float64`, `Double64`, and `BigFloat`). Rigorous mathematical verification comes before every release, with automated checks of conservation, time reversal, exact solutions, deterministic arithmetic, and agreement between CPU and GPU. Monograph manuals, searchable online documentation, and clean interchange formats keep every result reproducible.
+Every library follows the five principles of the [website](https://waterwavelab.org/#pillars). A unified mathematical grammar of sign conventions, domains, and free-surface representations lets analytical reference solutions and evolution solvers work together across regimes. Kernels written once over a generic number type run natively on CPUs, on GPUs, and in extended precision (`Float32`, `Float64`, `Double64`, and `BigFloat`). Rigorous mathematical verification comes before every release, with automated checks of conservation, time reversal, exact solutions, deterministic arithmetic, and agreement between CPU and GPU. Monograph manuals, searchable online documentation, and clean interchange formats keep every result reproducible. Finally, every library, document, and page is native to people and to AI agents: before a release, one of each, both new to the library, compute a known wave from its public page alone. An agent may begin with [llms.txt](https://waterwavelab.org/llms.txt).
 
 ## Authorship, licensing, and support
 
