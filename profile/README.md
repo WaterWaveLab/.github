@@ -24,7 +24,7 @@ For irrotational flow, the common grammar of the libraries starts from the Euler
 H[η, ψ] = ½ ∫ (ψ G(η) ψ + g η²) dx ⩾ 0
 ```
 
-Here `η` is the elevation of the free surface, `ψ` the velocity potential on it, `G(η)` the Dirichlet–Neumann operator, which turns `ψ` into the vertical velocity of the surface, and `g` the acceleration of gravity.
+Here `η` is the elevation of the free surface, `ψ` the velocity potential on it, `G(η)` the Dirichlet–Neumann operator, which turns `ψ` into the rate `∂_t η` at which the surface rises, and `g` the acceleration of gravity.
 
 ## Design principles
 
