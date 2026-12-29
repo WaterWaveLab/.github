@@ -10,7 +10,7 @@ If WaterWaveLab libraries help your research, teaching, or open-source work and 
 
 ## Independence and commercial licensing
 
-Voluntary contributions are strictly optional, fund open scientific software maintenance exclusively, and never purchase preferential influence over scientific standards. Organizations seeking to embed or deploy an `AGPL-3.0-only` WaterWaveLab library inside proprietary commercial software or closed commercial cloud services without copyleft source-disclosure obligations may request a Commercial Licence handled through [Eudaemonic Enterprises Inc.](https://www.eudaemonic-enterprises.com/) by writing to `licensing@waterwavelab.org`. The four `MIT` foundation libraries carry no copyleft obligations.
+Voluntary contributions are strictly optional, fund open scientific software maintenance exclusively, and never purchase preferential influence over scientific standards. Organizations seeking to embed or deploy an `AGPL-3.0-only` WaterWaveLab library inside proprietary commercial software or closed commercial cloud services without copyleft source-disclosure obligations may request a Commercial Licence handled through [Eudaemonic Enterprises Inc.](https://www.eudaemonic-enterprises.com/) by writing to `licensing@waterwavelab.org`. The three `MIT` foundation libraries (`WaterWaveBase.jl`, `WaterWaveTestSuite.jl`, and `WaterWaveBenchmarks.jl`) carry no copyleft obligations on their own source code.
 
 ## Citation and scholarly participation
 
