@@ -2,7 +2,7 @@
 
 # Supporting WaterWaveLab
 
-WaterWaveLab is an independent academic research project authored and maintained by Dr. Denys Dutykh ([waterwavelab.org](https://waterwavelab.org/)). Every public library in the organization is freely available for academic, educational, open-source, and non-commercial research under its `LICENSE`, and all source code, verification tests, tutorials, and technical manuals remain open for the scientific community.
+WaterWaveLab is an independent academic research project authored and maintained by Dr. Denys Dutykh ([waterwavelab.org](https://waterwavelab.org/)). Every public library in the organization is free software under its `LICENSE`, and everybody may use it free of charge, in research, in teaching and in industry. All source code, verification tests, tutorials, and technical manuals remain open for the scientific community.
 
 ## Voluntary support
 
